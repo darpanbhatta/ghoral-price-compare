@@ -1,0 +1,100 @@
+.g-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid #eee9e0;
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  animation: g-rise 0.28s ease-out both;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.85, 0.25, 1),
+    border-color 0.18s,
+    box-shadow 0.18s,
+    background 0.18s;
+}
+.g-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background 0.18s;
+}
+.g-row:hover {
+  border-color: var(--gold);
+  background: #fffdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(75, 57, 24, 0.11);
+}
+.g-row:hover::before {
+  background: linear-gradient(180deg, var(--gold), var(--gold-2));
+}
+.g-row:active {
+  transform: translateY(0) scale(0.994);
+}
+.g-row:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.g-row-best {
+  border-color: #b7ddc0;
+  background: linear-gradient(180deg, #f4fbf5, #fff);
+}
+.g-row-best::before {
+  background: linear-gradient(180deg, #1c9c4b, #43bd6e);
+}
+.g-row-main {
+  flex: 1;
+  min-width: 0;
+}
+.g-seller {
+  font-weight: 770;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: -0.01em;
+}
+.g-best {
+  font-size: 10px;
+  font-weight: 800;
+  color: #17723a;
+  background: #dff4e4;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.g-here {
+  font-size: 10px;
+  font-weight: 700;
+  color: #756f65;
+  background: #f1eee8;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.g-row-price {
+  text-align: right;
+  flex: 0 0 auto;
+}
+.g-total {
+  font-weight: 860;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.g-row:hover .g-total {
+  color: var(--gold-dk);
+}
+
+@media (max-width: 440px) {
+  .g-total {
+    font-size: 16px;
+  }
+}

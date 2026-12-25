@@ -1,0 +1,77 @@
+/* Design tokens, keyframes, and motion preferences shared by every view inside
+   the shadow root. Imported once by mount.tsx; the views import only their own
+   stylesheet. */
+
+.g-wrap {
+  --gold: #c8902a;
+  --gold-2: #e0aa42;
+  --gold-dk: #a97620;
+  --ink: #201e1b;
+  --muted: #8a8378;
+  --line: #f0ece2;
+  --cream: #faf7ef;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@keyframes g-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes g-badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes g-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes g-pulse {
+  0%,
+  100% {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  }
+  50% {
+    box-shadow: 0 8px 26px rgba(200, 144, 42, 0.42);
+  }
+}
+@keyframes g-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-card,
+  .g-badge,
+  .g-row,
+  .g-save {
+    animation: none !important;
+  }
+  .g-card,
+  .g-badge,
+  .g-row,
+  .g-track,
+  .g-x {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "_comment": "Product-identity matching corpus for core/resolve.js classifyOfferMatch. 'target' is the page/known product; 'candidate' is a search result. disposition: exact = price-comparable same product; reject = different purchasable product; similar = plausibly related but below the exact-comparison floor (accepted as exact OR similar). Run: `node --test core/matcherParity.test.mjs`.",
+  "cases": [
+    {
+      "name": "cleat FG abbreviation equals firm ground",
+      "target": { "title": "adidas F50 Hyperfast Elite FG Soccer Cleats", "brand": "adidas" },
+      "candidate": {
+        "title": "adidas F50 Hyperfast Elite Firm Ground Soccer Cleats",
+        "brand": "adidas"
+      },
+      "disposition": "exact"
+    },
+    {
+      "name": "cleat tier differs (Elite vs Academy)",
+      "target": { "title": "adidas F50 Hyperfast Elite FG Soccer Cleats", "brand": "adidas" },
+      "candidate": { "title": "adidas F50 Hyperfast Academy FG Soccer Cleats", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "cleat closure differs (laced vs laceless)",
+      "target": { "title": "adidas F50 Hyperfast Elite FG Soccer Cleats", "brand": "adidas" },
+      "candidate": {
+        "title": "adidas F50 Hyperfast Elite FG Laceless Soccer Cleats",
+        "brand": "adidas"
+      },
+      "disposition": "reject"
+    },
+    {
+      "name": "cleat surface differs (FG vs AG)",
+      "target": { "title": "adidas F50 Hyperfast Elite FG Soccer Cleats", "brand": "adidas" },
+      "candidate": { "title": "adidas F50 Hyperfast Elite AG Soccer Cleats", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "jersey authentic equals player version",
+      "target": { "title": "Argentina 2025/26 Home Authentic Jersey", "brand": "adidas" },
+      "candidate": { "title": "Argentina 2025/26 Home Player Version Jersey", "brand": "adidas" },
+      "disposition": "exact"
+    },
+    {
+      "name": "jersey kit type differs (home vs away)",
+      "target": { "title": "Argentina 2025/26 Home Jersey", "brand": "adidas" },
+      "candidate": { "title": "Argentina 2025/26 Away Jersey", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "jersey personalized vs blank",
+      "target": { "title": "Argentina 2025/26 Home Messi Jersey", "brand": "adidas" },
+      "candidate": { "title": "Argentina 2025/26 Home Jersey", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "jersey season differs (2025/26 vs 2018)",
+      "target": { "title": "Argentina 2025/26 Home Jersey", "brand": "adidas" },
+      "candidate": { "title": "Argentina 2018 Home Jersey", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "accessory is not the product (case for headphones)",
+      "target": {
+        "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+        "brand": "sony"
+      },
+      "candidate": { "title": "Carrying Case for Sony WH-1000XM5 Headphones", "brand": "sony" },
+      "disposition": "reject"
+    },
+    {
+      "name": "gift set is not the single item",
+      "target": {
+        "title": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+        "brand": "la roche posay"
+      },
+      "candidate": {
+        "title": "La Roche-Posay Toleriane Skin Care Gift Set",
+        "brand": "la roche posay"
+      },
+      "disposition": "reject"
+    },
+    {
+      "name": "skincare SPF variant is a different product",
+      "target": {
+        "title": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+        "brand": "la roche posay"
+      },
+      "candidate": {
+        "title": "La Roche-Posay Toleriane Double Repair UV SPF 30 Face Moisturizer",
+        "brand": "la roche posay"
+      },
+      "disposition": "reject"
+    },
+    {
+      "name": "same skincare product, different title length and size",
+      "target": {
+        "title": "La Roche-Posay Toleriane Double Repair Face Moisturizer",
+        "brand": "la roche posay"
+      },
+      "candidate": {
+        "title": "La Roche-Posay Toleriane Double Repair Face Moisturizer, 2.5oz | Daily Oil Free Moisturizing Cream for Face, for Men and Women",
+        "brand": "la roche posay"
+      },
+      "disposition": "exact"
+    },
+    {
+      "name": "matching GTIN is exact",
+      "target": { "title": "Anker 737 Power Bank", "brand": "anker", "gtin": "0194644098889" },
+      "candidate": {
+        "title": "Anker Portable Charger 737 24000mAh",
+        "brand": "anker",
+        "gtin": "0194644098889"
+      },
+      "disposition": "exact"
+    },
+    {
+      "name": "different GTIN is reject",
+      "target": { "title": "Anker 737 Power Bank", "brand": "anker", "gtin": "0194644098889" },
+      "candidate": { "title": "Anker 737 Power Bank", "brand": "anker", "gtin": "0194644098896" },
+      "disposition": "reject"
+    },
+    {
+      "name": "storage capacity conflict is reject",
+      "target": { "title": "Samsung T7 Portable SSD 1TB", "brand": "samsung" },
+      "candidate": { "title": "Samsung T7 Portable SSD 2TB", "brand": "samsung" },
+      "disposition": "reject"
+    },
+    {
+      "name": "running shoe trail sub-model is a different product",
+      "target": { "title": "Brooks Ghost 15 Running Shoe", "brand": "brooks" },
+      "candidate": { "title": "Brooks Ghost 15 GTX Trail Running Shoe", "brand": "brooks" },
+      "disposition": "reject"
+    },
+    {
+      "name": "mens vs womens is a different product",
+      "target": { "title": "Nike Dri-FIT Mens Training Shorts", "brand": "nike" },
+      "candidate": { "title": "Nike Dri-FIT Womens Training Shorts", "brand": "nike" },
+      "disposition": "reject"
+    },
+    {
+      "name": "men and mens spellings identify the same adult product",
+      "target": { "title": "Nike Dri-FIT Men Training Shorts", "brand": "nike" },
+      "candidate": { "title": "Nike Dri-FIT Mens Training Shorts", "brand": "nike" },
+      "disposition": "exact"
+    },
+    {
+      "name": "adult and youth apparel are different products",
+      "target": { "title": "Nike Dri-FIT Men Training Shorts", "brand": "nike" },
+      "candidate": { "title": "Nike Dri-FIT Youth Training Shorts", "brand": "nike" },
+      "disposition": "reject"
+    },
+    {
+      "name": "product metadata prevents a womens listing from matching a mens page",
+      "target": {
+        "title": "adidas Japan Originals Track Top",
+        "brand": "adidas",
+        "attributes": { "audience": "Men's" }
+      },
+      "candidate": {
+        "title": "adidas Adicolor 3-Stripes Slim Knit Track Top",
+        "brand": "adidas",
+        "attributes": { "gender": "Women's" }
+      },
+      "disposition": "reject"
+    },
+    {
+      "name": "team track top requires its team identity",
+      "target": { "title": "adidas Japan Originals Track Top", "brand": "adidas" },
+      "candidate": { "title": "adidas Adicolor 3-Stripes Slim Knit Track Top", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "track top and full zip track jacket are retailer wording for the same garment",
+      "target": { "title": "adidas Japan Originals Track Top", "brand": "adidas" },
+      "candidate": {
+        "title": "adidas Originals Japan Mens Full-Zip Track Jacket",
+        "brand": "adidas"
+      },
+      "disposition": "exact"
+    },
+    {
+      "name": "team apparel alias (brand collection name vs marketplace title)",
+      "target": {
+        "title": "adidas Originals Argentina Away Anthem Jacket Black",
+        "brand": "adidas"
+      },
+      "candidate": {
+        "title": "adidas Originals Argentina AFA 2026 Mens Jacket Black",
+        "brand": "adidas"
+      },
+      "disposition": "exact"
+    },
+    {
+      "name": "kids version is not the adult shoe",
+      "target": { "title": "adidas Samba OG Shoes", "brand": "adidas" },
+      "candidate": { "title": "adidas Kids' Samba OG Shoes Blue", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "different sub-model (OG vs Indoor) is a different shoe",
+      "target": { "title": "adidas Samba OG Shoes", "brand": "adidas" },
+      "candidate": { "title": "adidas Men's Samba Indoor Shoes", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "base model without the OG qualifier is not the OG",
+      "target": { "title": "adidas Samba OG Shoes", "brand": "adidas" },
+      "candidate": { "title": "adidas Adult Samba Shoes White Black", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "mens is the adult default and matches an unspecified target",
+      "target": { "title": "adidas Samba OG Shoes", "brand": "adidas" },
+      "candidate": { "title": "adidas Men's Samba OG Shoes", "brand": "adidas" },
+      "disposition": "exact"
+    },
+    {
+      "name": "short retailer title for the same shoe still matches",
+      "target": { "title": "adidas Samba OG Shoes", "brand": "adidas" },
+      "candidate": { "title": "adidas Samba OG Casual Shoes", "brand": "adidas" },
+      "disposition": "exact"
+    },
+    {
+      "name": "personalized authentic player jersey is not the blank replica",
+      "target": { "title": "adidas Manchester United 26/27 Away Jersey", "brand": "adidas" },
+      "candidate": {
+        "title": "Men's Authentic adidas Amad Manchester United Away Jersey 26/27",
+        "brand": "adidas"
+      },
+      "disposition": "reject"
+    },
+    {
+      "name": "same blank away jersey at another store matches",
+      "target": { "title": "adidas Manchester United 26/27 Away Jersey", "brand": "adidas" },
+      "candidate": { "title": "Manchester United 26/27 Away Jersey Men's", "brand": "adidas" },
+      "disposition": "exact"
+    },
+    {
+      "name": "different model sharing only audience + era does not match",
+      "target": { "title": "adidas Women's Campus 00s Athletic Shoe", "brand": "adidas" },
+      "candidate": { "title": "adidas Women's Grand Court Alpha 00s Sneaker", "brand": "adidas" },
+      "disposition": "reject"
+    },
+    {
+      "name": "same model, different retailer wording and colorway, matches",
+      "target": { "title": "adidas Women's Campus 00s Athletic Shoe", "brand": "adidas" },
+      "candidate": {
+        "title": "adidas Campus 00s Sneaker in Grey White Off White",
+        "brand": "adidas"
+      },
+      "disposition": "exact"
+    },
+    {
+      "name": "different model generation is a different product (Superfly 10 vs 11)",
+      "target": {
+        "title": "Nike Mercurial Superfly 11 Elite Kylian Mbappe FG Soccer Cleats",
+        "brand": "Nike"
+      },
+      "candidate": {
+        "title": "Nike Mercurial Superfly 10 Elite Kylian Mbappe FG High-Top Soccer Cleats",
+        "brand": "Nike"
+      },
+      "disposition": "reject"
+    },
+    {
+      "name": "same generation, different colorway/wording, matches",
+      "target": {
+        "title": "Nike Mercurial Superfly 11 Elite Kylian Mbappe FG Soccer Cleats",
+        "brand": "Nike"
+      },
+      "candidate": {
+        "title": "Nike Zoom Mercurial Superfly 11 Elite Kylian Mbappe FG Firm Ground Metallic Gold",
+        "brand": "Nike"
+      },
+      "disposition": "exact"
+    }
+  ]
+}

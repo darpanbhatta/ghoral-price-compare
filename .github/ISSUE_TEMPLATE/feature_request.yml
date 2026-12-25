@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest something Ghoral should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: >
+        What are you trying to do that Ghoral makes hard or impossible today?
+        Describe the shopping situation, not the implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      description: >
+        Ghoral has one job — compare the price of the item you're viewing across
+        sellers — and deliberately stays small.
+      options:
+        - label: This fits that single purpose
+        - label: This would need a new permission (say which, and why it's worth it)
